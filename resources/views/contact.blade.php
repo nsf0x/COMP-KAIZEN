@@ -2,6 +2,7 @@
 
 @section('title', 'Kontak Kami')
 @section('meta_description', 'Hubungi ' . config('company.name') . ' di ' . config('company.city') . ' untuk konsultasi dan pemesanan perlengkapan event, wedding, pameran, dan acara perusahaan.')
+@section('meta_title', 'Kontak Kaizen Kreasi Indonesia')
 
 @push('structured_data')
     @include('partials.seo.breadcrumb-schema', ['items' => [
@@ -24,7 +25,7 @@
         <p class="section-subtitle">Kami siap membantu Anda mewujudkan acara impian</p>
     </div>
 
-    <div class="row g-5 justify-content-center">
+    <div class="row g-4 justify-content-center">
         <!-- Contact Info -->
         <div class="col-lg-4">
             <div class="card border-0 shadow-sm h-100 p-4" style="border-radius:16px;">
@@ -81,15 +82,18 @@
             <div class="card border-0 shadow-sm p-4 p-lg-5" style="border-radius:16px;">
                 <h5 class="fw-700 mb-4">Kirim Pesan</h5>
 
-                @if(session('success'))
-                <div class="alert alert-success rounded-3 d-flex align-items-center gap-2 mb-4">
-                    <i class="bi bi-check-circle-fill fs-5"></i>
-                    <div>{{ session('success') }}</div>
+                @if($errors->any())
+                <div class="alert alert-danger rounded-3 mb-4" role="alert">
+                    Periksa kembali isian formulir yang ditandai.
                 </div>
                 @endif
 
-                <form action="{{ route('contact.store') }}" method="POST">
+                <form action="{{ route('contact.store') }}" method="POST" id="contact-form">
                     @csrf
+                    <div class="position-absolute" aria-hidden="true" style="left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;">
+                        <label for="company_website">Website</label>
+                        <input type="text" name="company_website" id="company_website" tabindex="-1" autocomplete="off">
+                    </div>
                     <div class="row g-3">
                         <div class="col-md-6">
                             <label class="form-label small fw-600">Nama Lengkap <span class="text-danger">*</span></label>
@@ -109,6 +113,18 @@
                                    placeholder="email@anda.com" value="{{ old('email') }}">
                             @error('email') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-600">Tanggal acara (opsional)</label>
+                            <input type="date" name="event_date" class="form-control rounded-3 @error('event_date') is-invalid @enderror"
+                                   value="{{ old('event_date') }}">
+                            @error('event_date') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-600">Lokasi acara (opsional)</label>
+                            <input type="text" name="event_location" class="form-control rounded-3 @error('event_location') is-invalid @enderror"
+                                   placeholder="Kota atau nama venue" value="{{ old('event_location') }}">
+                            @error('event_location') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                        </div>
                         <div class="col-12">
                             <label class="form-label small fw-600">Subjek / Jenis Acara <span class="text-danger">*</span></label>
                             <input type="text" name="subject" class="form-control rounded-3 @error('subject') is-invalid @enderror"
@@ -122,7 +138,7 @@
                             @error('message') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
                         <div class="col-12">
-                            <button type="submit" class="btn btn-primary-custom btn-lg rounded-pill px-5">
+                            <button type="submit" class="btn btn-primary-custom btn-lg rounded-pill px-5" id="contact-submit">
                                 <i class="bi bi-send me-2"></i>Kirim Pesan
                             </button>
                         </div>
@@ -140,3 +156,21 @@
     @endif
 </div>
 @endsection
+
+@push('scripts')
+<script>
+    document.getElementById('contact-form')?.addEventListener('submit', (event) => {
+        const form = event.currentTarget;
+        const button = document.getElementById('contact-submit');
+        if (form.dataset.submitting === 'true') {
+            event.preventDefault();
+            return;
+        }
+
+        form.dataset.submitting = 'true';
+        button.disabled = true;
+        button.setAttribute('aria-busy', 'true');
+        button.innerHTML = '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Mengirim...';
+    });
+</script>
+@endpush

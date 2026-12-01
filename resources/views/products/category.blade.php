@@ -1,7 +1,8 @@
 @extends('layouts.app')
 
 @section('title', $categorySeo['title'] ?? 'Sewa ' . $category->display_name)
-@section('meta_description', $categorySeo['description'] ?? \App\Support\PublicText::limitToCompleteSentences('Jelajahi perlengkapan ' . $category->display_name . ' untuk kebutuhan event dari ' . config('company.name') . '. Melayani Jabodetabek dari Bekasi. Tanyakan ketersediaan dan penawaran via WhatsApp.', 160))
+@section('meta_description', $categorySeo['description'] ?? \App\Support\PublicText::limitToCompleteSentences('Jelajahi perlengkapan ' . $category->display_name . ' untuk kebutuhan event dari ' . config('company.name') . '. Melayani Jabodetabek dari Bekasi. Tanyakan ketersediaan via WhatsApp.', 155))
+@section('meta_title', $categorySeo['title'] ?? \Illuminate\Support\Str::limit('Sewa ' . $category->display_name . ' | ' . config('company.name'), 60, ''))
 
 @php
     $topicFaqs = $categoryTopics->map(fn ($topic) => [
@@ -58,7 +59,14 @@
     </nav>
 
     <header class="mb-4">
-        <h1 class="section-title mb-3">{{ $categorySeo['h1'] ?? 'Perlengkapan ' . $category->display_name . ' untuk Event' }}</h1>
+        <h1 class="section-title mb-3">{{ $categorySeo['h1'] ?? 'Sewa ' . $category->display_name . ' Jabodetabek' }}</h1>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+            <a href="https://wa.me/{{ config('company.whatsapp') }}?text={{ urlencode('Halo ' . config('company.name') . ', saya ingin berkonsultasi tentang ' . $category->display_name . ' untuk event di Jabodetabek. Mohon informasi ketersediaannya.') }}"
+               class="btn btn-success rounded-pill px-4" target="_blank" rel="noopener noreferrer" data-product-name="{{ $category->display_name }}">
+                <i class="bi bi-whatsapp me-2"></i>Tanya via WhatsApp
+            </a>
+            <a href="{{ route('contact') }}" class="btn btn-outline-primary rounded-pill px-4">Form Kontak</a>
+        </div>
         @if($categorySeo)
         @foreach($categorySeo['intro'] as $paragraph)
         <p class="text-muted">{{ $paragraph }}</p>
@@ -69,7 +77,17 @@
             untuk menanyakan ketersediaan berdasarkan tanggal, lokasi, dan kebutuhan event.
         </p>
         @endif
+        <p class="text-muted small mt-3 mb-2">Area layanan: Jakarta, Bekasi, Depok, Bogor, dan Tangerang.</p>
+        <p class="text-muted small mb-0">Alur pemesanan: sampaikan tanggal, lokasi, dan kebutuhan; tim memeriksa ketersediaan; lalu Anda menerima informasi penawaran.</p>
     </header>
+
+    <nav class="mb-5" aria-label="Kategori perlengkapan terkait">
+        <span class="small fw-600 me-2">Kategori terkait:</span>
+        @foreach(\App\Models\Category::availableForCatalog()->where('id', '!=', $category->id)->orderBy('order')->limit(5)->get() as $relatedCategory)
+        <a class="small me-2" href="{{ route('products.category', ['slug' => $relatedCategory->slug]) }}">{{ $relatedCategory->display_name }}</a>
+        @endforeach
+        <a class="small" href="{{ route('contact') }}">Kontak</a>
+    </nav>
 
     @if($categorySeo)
     <section class="mb-5" aria-labelledby="category-guide-heading">
@@ -150,7 +168,7 @@
                                        width="600" height="400" style="width:100%;height:100%;object-fit:cover;" />
                     @else
                     <img src="{{ asset('images/product-placeholder.svg') }}" alt="Placeholder foto produk: {{ $product->name }}"
-                         width="600" height="400" style="width:100%;height:100%;object-fit:cover;" />
+                         width="600" height="400" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
                     @endif
                 </div>
                 <div class="card-body d-flex flex-column">

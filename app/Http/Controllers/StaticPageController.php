@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\BlogPost;
 use App\Models\AreaPage;
+use App\Models\BlogPost;
 use App\Models\Category;
 use App\Models\Portfolio;
 use App\Models\Product;
@@ -25,7 +25,7 @@ class StaticPageController extends Controller
     {
         $sitemapUrl = rtrim(config('app.url'), '/').route('sitemap', absolute: false);
 
-        return response("User-agent: *\nDisallow:\nSitemap: {$sitemapUrl}\n")
+        return response("User-agent: *\nDisallow: /admin\nSitemap: {$sitemapUrl}\n")
             ->header('Content-Type', 'text/plain');
     }
 

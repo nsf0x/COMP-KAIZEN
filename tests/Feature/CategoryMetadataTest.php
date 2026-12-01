@@ -84,4 +84,51 @@ class CategoryMetadataTest extends TestCase
         $this->assertDoesNotMatchRegularExpression('/&amp;amp;/i', implode(' ', $metaTags[0]));
         $this->assertSame(3, substr_count(implode(' ', $metaTags[0]), 'Tenda &amp; Karpet'));
     }
+
+    public function test_category_landing_includes_unique_metadata_contact_cta_and_service_summary(): void
+    {
+        $category = Category::create([
+            'name' => 'Genset & Power',
+            'slug' => 'genset-power',
+            'type' => 'produk',
+            'is_active' => true,
+        ]);
+        Product::create([
+            'category_id' => $category->id,
+            'name' => 'Genset 150 KVA',
+            'slug' => 'category-audit-genset',
+            'status' => true,
+        ]);
+        $relatedCategory = Category::create([
+            'name' => 'Sound System',
+            'slug' => 'sound-system',
+            'type' => 'produk',
+            'is_active' => true,
+        ]);
+        Product::create([
+            'category_id' => $relatedCategory->id,
+            'name' => 'Speaker Event',
+            'slug' => 'category-audit-speaker',
+            'status' => true,
+        ]);
+
+        $content = $this->get(route('products.category', ['slug' => $category->slug]))
+            ->assertOk()
+            ->assertSee('<h1 class="section-title mb-3">Sewa Genset Jakarta dan Jabodetabek</h1>', false)
+            ->assertSee('Tanya via WhatsApp')
+            ->assertSee('event+di+Jabodetabek')
+            ->assertSee('Area layanan: Jakarta, Bekasi, Depok, Bogor, dan Tangerang.')
+            ->assertSee('Alur pemesanan:')
+            ->assertSee('href="'.route('contact').'"', false)
+            ->assertSee(route('products.category', ['slug' => 'sound-system']), false)
+            ->getContent();
+
+        preg_match('/<title>(.*?)<\/title>/', $content, $titleMatches);
+        preg_match('/<meta name="description" content="([^"]*)"/', $content, $descriptionMatches);
+        $this->assertArrayHasKey(1, $titleMatches);
+        $this->assertArrayHasKey(1, $descriptionMatches);
+        $this->assertLessThanOrEqual(60, mb_strlen(html_entity_decode($titleMatches[1], ENT_QUOTES | ENT_HTML5)));
+        $this->assertLessThanOrEqual(155, mb_strlen(html_entity_decode($descriptionMatches[1], ENT_QUOTES | ENT_HTML5)));
+        $this->assertSame(1, substr_count($content, '<h1'));
+    }
 }

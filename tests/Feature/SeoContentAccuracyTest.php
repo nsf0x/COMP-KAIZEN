@@ -125,7 +125,10 @@ class SeoContentAccuracyTest extends TestCase
     {
         $this->get(route('contact'))
             ->assertOk()
-            ->assertSee('Konsultasi &amp; pemesanan via WhatsApp 24 jam setiap hari', false)
+            ->assertSee('Konsultasi &amp; pemesanan via WhatsApp setiap hari.', false)
+            ->assertSee('Senin-Jumat 08.00-17.00', false)
+            ->assertSee('Sabtu 08.00-14.00', false)
+            ->assertSee('Minggu &amp; hari libur dengan perjanjian.', false)
             ->assertSee('Jam kantor');
     }
 }

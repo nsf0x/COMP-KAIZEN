@@ -181,7 +181,7 @@ class HomeProductCategoriesTest extends TestCase
 
             $expectedHeading = $item['slug'] === 'stage-backdrop'
                 ? 'Sewa Panggung Event Jakarta dan Jabodetabek'
-                : 'Perlengkapan '.$item['display_name'].' untuk Event';
+                : 'Sewa '.$item['display_name'].' Jabodetabek';
 
             $this->get(route('products.category', ['slug' => $item['slug']]))
                 ->assertOk()

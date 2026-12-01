@@ -110,6 +110,10 @@ class ProductController extends Controller
             abort(404);
         }
 
+        if ($category->slug !== $slug) {
+            return redirect()->route('products.category', ['slug' => $category->slug], 301);
+        }
+
         $products = Product::query()
             ->where('category_id', $category->id)
             ->where('status', true)
@@ -176,7 +180,8 @@ class ProductController extends Controller
             })
             ->values();
 
-        $categorySeo = config('category_seo.'.$category->slug);
+        $categorySeoSlug = $category->slug === 'lighting-stage' ? 'stage-backdrop' : $category->slug;
+        $categorySeo = config('category_seo.'.$categorySeoSlug);
 
         return view('products.category', compact('category', 'products', 'relatedArticles', 'categoryTopics', 'categorySeo'));
     }
@@ -187,6 +192,7 @@ class ProductController extends Controller
             'tenda' => 'tenda-flooring',
             'flooring-karpet' => 'tenda-flooring',
             'led-screen' => 'led-screen-processor',
+            'stage-backdrop' => 'lighting-stage',
         ][$slug] ?? $slug;
 
         $category = Category::availableForCatalog()
@@ -195,6 +201,10 @@ class ProductController extends Controller
 
         if (! $category && $canonicalSlug !== $slug) {
             $category = Category::availableForCatalog()->where('slug', $slug)->first();
+        }
+
+        if (! $category && $slug === 'lighting-stage') {
+            $category = Category::availableForCatalog()->where('slug', 'stage-backdrop')->first();
         }
 
         return $category;

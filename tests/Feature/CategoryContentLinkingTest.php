@@ -228,9 +228,14 @@ class CategoryContentLinkingTest extends TestCase
                 ],
             );
 
-            $response = $this->get(route('products.category', ['slug' => $slug]))
-                ->assertOk()
-                ->assertSee('Artikel terkait');
+            $response = $this->get(route('products.category', ['slug' => $slug]));
+            if ($slug === 'stage-backdrop') {
+                $response->assertMovedPermanently()
+                    ->assertRedirect(route('products.category', ['slug' => 'lighting-stage']));
+                $response = $this->get(route('products.category', ['slug' => 'lighting-stage']));
+            }
+
+            $response->assertOk()->assertSee('Artikel terkait');
 
             foreach ($articleSlugs as $articleSlug) {
                 $response->assertSee(route('blog.show', BlogPost::query()->where('slug', $articleSlug)->firstOrFail()));

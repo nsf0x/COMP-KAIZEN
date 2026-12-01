@@ -48,17 +48,10 @@ class SeoMetadataTest extends TestCase
             ->assertSee('<meta name="description" content="'.$description.'">', false);
     }
 
-    public function test_google_analytics_requires_production_environment_and_a_measurement_id(): void
+    public function test_google_tag_requires_a_configured_tag_id(): void
     {
         $this->app['env'] = 'testing';
         config(['services.google_analytics.measurement_id' => 'G-TEST123456']);
-
-        $this->get(route('home'))
-            ->assertOk()
-            ->assertDontSee('googletagmanager.com/gtag/js', false)
-            ->assertDontSee('G-TEST123456', false);
-
-        $this->app['env'] = 'production';
 
         $this->get(route('home'))
             ->assertOk()
@@ -77,7 +70,6 @@ class SeoMetadataTest extends TestCase
         config([
             'app.url' => 'https://kaizenkreasi.com',
             'company.description' => 'Penyedia penyewaan perlengkapan event untuk wilayah Jabodetabekdan pengiriman ke seluruh Indonesia bagi event skala besar.',
-            'company.contact_description' => 'Konsultasi dan pemesanan melalui WhatsApp 24jam setiap hari.',
         ]);
 
         $this->get('/kontak')
@@ -86,13 +78,15 @@ class SeoMetadataTest extends TestCase
             ->assertSee('<meta property="og:site_name" content="Kaizen Kreasi Indonesia">', false)
             ->assertSee('"@type":"LocalBusiness"', false)
             ->assertSee('"@type":"ContactPoint"', false)
-            ->assertSee('"description":"Konsultasi dan pemesanan melalui WhatsApp 24 jam setiap hari."', false)
-            ->assertDontSee('"description":"Konsultasi dan pemesanan melalui WhatsApp 24jam setiap hari."', false)
+            ->assertSee('"description":"Konsultasi \\u0026 pemesanan via WhatsApp setiap hari.', false)
+            ->assertSee('"postalCode":"17147"', false)
+            ->assertSee('"name":"Tangerang"', false)
             ->assertSee('<p class="small">Penyedia penyewaan perlengkapan event untuk wilayah Jabodetabek dan pengiriman ke seluruh Indonesia bagi event skala besar.</p>', false)
             ->assertSee('"description":"Penyedia penyewaan perlengkapan event untuk wilayah Jabodetabek dan pengiriman ke seluruh Indonesia bagi event skala besar."', false)
             ->assertDontSee('Jabodetabekdan pengiriman', false)
             ->assertSee('"opens":"08:00","closes":"17:00"', false)
             ->assertSee('"opens":"08:00","closes":"14:00"', false)
+            ->assertDontSee('"opens":"00:00","closes":"23:59"', false)
             ->assertSee('https://kaizenkreasi.com/#organization', false);
 
         $this->get(route('blog.index'))
@@ -180,7 +174,19 @@ class SeoMetadataTest extends TestCase
         $this->get('/sitemap.xml')
             ->assertOk()
             ->assertSee('<loc>https://kaizenkreasi.com/</loc>', false)
-            ->assertSee('<loc>https://kaizenkreasi.com/produk</loc>', false);
+            ->assertSee('<loc>https://kaizenkreasi.com/produk</loc>', false)
+            ->assertDontSee('/terima-kasih', false)
+            ->assertDontSee('/admin', false);
+    }
+
+    public function test_production_requests_redirect_to_the_canonical_host_and_clean_path(): void
+    {
+        $this->app['env'] = 'production';
+        config(['app.url' => 'https://kaizenkreasi.com']);
+
+        $this->get('http://www.kaizenkreasi.com/kontak/')
+            ->assertStatus(301)
+            ->assertRedirect('https://kaizenkreasi.com/kontak');
     }
 
     public function test_category_pages_have_clean_metadata_and_legacy_category_filters_redirect(): void

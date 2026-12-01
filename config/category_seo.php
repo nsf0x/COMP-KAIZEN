@@ -2,9 +2,9 @@
 
 return [
     'led-screen-processor' => [
-        'title' => 'Sewa LED Screen Jakarta',
+        'title' => 'Sewa LED Screen Jakarta | Kaizen Kreasi Indonesia',
         'h1' => 'Sewa LED Screen Jakarta dan Jabodetabek',
-        'description' => 'Sewa LED screen Jakarta dan Jabodetabek: pilihan P3.9 dan P2.6 indoor/outdoor, LED cube, processor Novastar. Minta penawaran via WhatsApp.',
+        'description' => 'Sewa LED screen Jakarta & Jabodetabek untuk event: pilihan P2.6/P3.9 indoor/outdoor, LED cube, dan processor Novastar. Tanyakan via WhatsApp.',
         'intro' => [
             'Butuh sewa LED screen Jakarta untuk pameran, konser, pernikahan, seminar, atau acara perusahaan? Kaizen Kreasi Indonesia menyediakan LED screen dengan pilihan pixel pitch P3.9 dan P2.6, untuk dalam ruangan maupun luar ruangan, serta model lengkung (curve) dan LED cube. Kami melayani Jakarta, Bekasi, Depok, Bogor, dan Tangerang dengan antar-jemput ke lokasi acara, dan pengiriman ke luar Jabodetabek dapat dikonsultasikan untuk event skala besar.',
             'LED screen kami dihitung per meter persegi, sehingga ukuran tampilan dapat disesuaikan dengan panggung atau ruangan Anda. Untuk mengatur gambar, tersedia processor Novastar VX16S, VX600, dan VX400, layanan VJ (video jockey) untuk mengelola tampilan konten, serta dudukan LED sebagai rangka penyangga. Dengan satu katalog, kebutuhan visual acara dapat disiapkan tanpa mencari banyak vendor.',
@@ -46,9 +46,9 @@ return [
         'cta' => 'Untuk kebutuhan LED screen di Jakarta dan sekitarnya, sampaikan tanggal, lokasi, indoor atau outdoor, dan ukuran tampilan melalui WhatsApp. Tim kami akan membantu memeriksa ketersediaan dan menyiapkan penawaran.',
     ],
     'genset-power' => [
-        'title' => 'Genset & sewa led screen jakarta | Kaizen Kreasi Indonesia',
+        'title' => 'Sewa Genset Jabodetabek | Kaizen Kreasi Indonesia',
         'h1' => 'Sewa Genset Jakarta dan Jabodetabek',
-        'description' => 'Sewa genset Jakarta dan Jabodetabek untuk kebutuhan event. Didukung sewa led screen jakarta dan sewa sound system event jabodetabek. Hubungi kami.',
+        'description' => 'Sewa genset untuk event di Jakarta dan Jabodetabek. Pilihan kapasitas 5.000 watt hingga 150 KVA. Tanyakan ketersediaan via WhatsApp.',
         'intro' => [
             'Butuh sewa genset Jakarta untuk pameran, konser, pernikahan, atau acara perusahaan di luar ruangan? Kaizen Kreasi Indonesia menyediakan genset dengan kapasitas 5000 watt, 60 KVA, 80 KVA, 100 KVA, dan 150 KVA untuk memenuhi kebutuhan listrik peralatan event seperti LED screen, sound system, lighting, dan pendingin ruangan.',
             'Sebagai penyedia sewa genset Jabodetabek yang berkantor di Bekasi, kami melayani Jakarta, Depok, Bogor, dan Tangerang dengan layanan antar-jemput ke lokasi acara. Untuk event di luar Jabodetabek, konsultasikan lokasi dan jadwalnya melalui WhatsApp. Ketersediaan, kebutuhan instalasi, dan penawaran dikonfirmasi sesuai detail acara.',
@@ -101,7 +101,7 @@ return [
         'cta' => 'Untuk kebutuhan genset di Jakarta dan sekitarnya, sampaikan tanggal, lokasi, durasi acara, dan daftar peralatan melalui WhatsApp. Tim kami akan membantu memeriksa ketersediaan dan menyiapkan penawaran.',
     ],
     'stage-backdrop' => [
-        'title' => 'Sewa Panggung Event Jakarta',
+        'title' => 'Sewa Panggung Event Jakarta | Kaizen Kreasi Indonesia',
         'h1' => 'Sewa Panggung Event Jakarta dan Jabodetabek',
         'description' => 'Sewa panggung event Jakarta dan Jabodetabek: stage triplek, stage melaminto, backdrop, grandstand. Antar-jemput. Minta penawaran via WhatsApp.',
         'intro' => [
@@ -123,11 +123,11 @@ return [
                     'title' => 'Padukan dengan perlengkapan lain.',
                     'parts' => [
                         ['text' => 'Panggung biasanya dilengkapi '],
-                        ['label' => 'sound system dan lighting', 'url' => '/sewa-sound-system-lighting-pendingin-jabodetabek'],
+                        ['label' => 'sound system', 'url' => '/sewa-sound-system-jabodetabek'],
                         ['text' => ', '],
                         ['label' => 'LED screen', 'url' => '/sewa-led-screen-processor-jabodetabek'],
                         ['text' => ', serta '],
-                        ['label' => 'branding', 'url' => '/sewa-produksi-branding-jabodetabek'],
+                        ['label' => 'booth dan branding', 'url' => '/sewa-booth-branding-jabodetabek'],
                         ['text' => '. Baca juga '],
                         ['label' => 'artikel persiapan panggung, backdrop, dan branding', 'url' => '/blog/persiapan-panggung-backdrop-branding'],
                         ['text' => '.'],

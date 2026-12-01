@@ -11,7 +11,8 @@
         $seoDocumentTitle = $seoMetaTitle !== ''
             ? $seoMetaTitle
             : (str_ends_with($seoTitle, $companyName) ? $seoTitle : $seoTitle . ' | ' . $companyName);
-        $seoCanonicalUrl = rtrim(config('app.url'), '/') . '/' . ltrim(request()->getPathInfo(), '/');
+        $canonicalPath = trim(request()->getPathInfo(), '/');
+        $seoCanonicalUrl = rtrim(config('app.url'), '/') . '/' . ($canonicalPath === '' ? '' : $canonicalPath);
         $seoImage = trim($__env->yieldContent('meta_image', rtrim(config('app.url'), '/') . '/images/kaizen-logo-color.png'));
     @endphp
     <meta charset="UTF-8">
@@ -51,6 +52,7 @@
                 'streetAddress' => config('company.street_address'),
                 'addressLocality' => config('company.city'),
                 'addressRegion' => config('company.region'),
+                'postalCode' => config('company.postal_code'),
                 'addressCountry' => config('company.country'),
             ],
             'sameAs' => array_values(array_filter([
@@ -59,36 +61,19 @@
                 config('company.youtube'),
                 config('company.tiktok'),
             ])),
-            'openingHoursSpecification' => [
-                [
-                    '@type' => 'OpeningHoursSpecification',
-                    'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-                    'opens' => '08:00',
-                    'closes' => '17:00',
-                ],
-                [
-                    '@type' => 'OpeningHoursSpecification',
-                    'dayOfWeek' => 'Saturday',
-                    'opens' => '08:00',
-                    'closes' => '14:00',
-                ],
-            ],
+            'openingHoursSpecification' => config('company.hours.structured'),
             'contactPoint' => [
                 '@type' => 'ContactPoint',
                 'telephone' => config('company.phone'),
                 'contactType' => 'customer service',
                 'availableLanguage' => 'Indonesian',
-                'description' => \App\Support\PublicText::normalize(config('company.contact_description')),
-                'hoursAvailable' => [
-                    [
-                        '@type' => 'OpeningHoursSpecification',
-                        'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-                        'opens' => '00:00',
-                        'closes' => '23:59',
-                    ],
-                ],
+                'description' => \App\Support\PublicText::normalize(config('company.hours.whatsapp')),
+                'hoursAvailable' => config('company.hours.structured'),
             ],
-            'areaServed' => 'Jabodetabek',
+            'areaServed' => array_map(fn ($area) => [
+                '@type' => 'City',
+                'name' => $area,
+            ], ['Jakarta', 'Bekasi', 'Depok', 'Bogor', 'Tangerang']),
         ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) !!}
     </script>
     @stack('structured_data')
@@ -447,23 +432,24 @@
         const link = target?.closest('a[href*="wa.me/"]');
         if (!link) return;
 
+        const whatsappUrl = new URL(link.href);
+        const message = whatsappUrl.searchParams.get('text') || '';
         const productName = link.dataset.productName
             || link.closest('[data-product-name]')?.dataset.productName
-            || null;
-        const eventData = {
-            event: 'whatsapp_click',
-            page_source: window.location.pathname,
-            product_name: productName,
-        };
+            || (message.match(/(?:tentang|untuk)\s+([^.!?]+)/i)?.[1] ?? null);
 
+        @if(filled(config('services.google_ads.id')) && filled(config('services.google_ads.labels.whatsapp')))
         if (typeof window.gtag === 'function') {
-            window.gtag('event', 'whatsapp_click', {
-                page_source: eventData.page_source,
-                product_name: eventData.product_name,
+            window.gtag('event', 'conversion', {
+                send_to: @json(config('services.google_ads.id').'/'.config('services.google_ads.labels.whatsapp')),
+                page_source: window.location.pathname,
+                product_name: productName,
+                whatsapp_message: message || undefined,
+                transport_type: 'beacon',
+                event_timeout: 1000
             });
-        } else if (window.google_tag_manager && Array.isArray(window.dataLayer)) {
-            window.dataLayer.push(eventData);
         }
+        @endif
     });
 </script>
 @stack('scripts')

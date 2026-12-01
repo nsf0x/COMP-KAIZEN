@@ -3,6 +3,7 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use App\Http\Middleware\CanonicalPublicUrl;
 
 $trustedProxies = array_values(array_filter(array_map(
     'trim',
@@ -17,6 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) use ($trustedProxies): void {
         $middleware->trustProxies(at: $trustedProxies);
+        $middleware->appendToGroup('web', CanonicalPublicUrl::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

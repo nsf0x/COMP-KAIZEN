@@ -32,6 +32,8 @@ class ContactMessageResource extends Resource
                 TextEntry::make('phone')->label('Telepon'),
                 TextEntry::make('email')->label('Email')->placeholder('-'),
                 TextEntry::make('subject')->label('Subjek'),
+                TextEntry::make('event_date')->label('Tanggal acara')->date('d M Y')->placeholder('-'),
+                TextEntry::make('event_location')->label('Lokasi acara')->placeholder('-'),
                 TextEntry::make('message')->label('Pesan')->columnSpanFull()->prose(),
                 TextEntry::make('created_at')->label('Dikirim pada')->dateTime('d M Y H:i'),
             ])

@@ -12,6 +12,31 @@ class StageBackdropSeoTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_canonical_lighting_stage_slug_works_and_stage_backdrop_alias_redirects(): void
+    {
+        $category = Category::create([
+            'name' => 'Lighting & Stage',
+            'slug' => 'lighting-stage',
+            'type' => 'produk',
+            'is_active' => true,
+        ]);
+        Product::create([
+            'category_id' => $category->id,
+            'name' => 'Panggung event',
+            'slug' => 'fixture-lighting-stage',
+            'status' => true,
+        ]);
+
+        $this->get('/sewa-stage-backdrop-jabodetabek')
+            ->assertMovedPermanently()
+            ->assertRedirect(route('products.category', ['slug' => 'lighting-stage']));
+
+        $this->get(route('products.category', ['slug' => 'lighting-stage']))
+            ->assertOk()
+            ->assertSee('<title>Sewa Panggung Event Jakarta | Kaizen Kreasi Indonesia</title>', false)
+            ->assertSee('<h1 class="section-title mb-3">Sewa Panggung Event Jakarta dan Jabodetabek</h1>', false);
+    }
+
     public function test_stage_backdrop_page_uses_its_seo_content_faq_schema_and_existing_url(): void
     {
         config(['app.url' => 'https://kaizenkreasi.com']);
@@ -35,13 +60,13 @@ class StageBackdropSeoTest extends TestCase
             ->assertSee('<link rel="canonical" href="https://kaizenkreasi.com/sewa-stage-backdrop-jabodetabek">', false)
             ->assertSee('<meta name="robots" content="index,follow">', false)
             ->assertSee('Cara Menyiapkan Panggung untuk Acara Anda')
-            ->assertSee('sound system dan lighting</a>', false)
+            ->assertSee('sound system</a>', false)
             ->assertSee('LED screen</a>', false)
-            ->assertSee('branding</a>', false)
+            ->assertSee('booth dan branding</a>', false)
             ->assertSee('href="/blog/persiapan-panggung-backdrop-branding"', false)
-            ->assertSee('<a href="/sewa-sound-system-lighting-pendingin-jabodetabek">sound system dan lighting</a>', false)
+            ->assertSee('<a href="/sewa-sound-system-jabodetabek">sound system</a>', false)
             ->assertSee('<a href="/sewa-led-screen-processor-jabodetabek">LED screen</a>', false)
-            ->assertSee('<a href="/sewa-produksi-branding-jabodetabek">branding</a>', false)
+            ->assertSee('<a href="/sewa-booth-branding-jabodetabek">booth dan branding</a>', false)
             ->assertSee('/sewa-stage-backdrop-jabodetabek', false)
             ->assertSee('"@type":"FAQPage"', false);
 
@@ -63,7 +88,7 @@ class StageBackdropSeoTest extends TestCase
             'Sewa panggung event Jakarta dan Jabodetabek: stage triplek, stage melaminto, backdrop, grandstand. Antar-jemput. Minta penawaran via WhatsApp.',
             $description,
         );
-        $this->assertLessThanOrEqual(160, mb_strlen($description));
+        $this->assertLessThanOrEqual(155, mb_strlen($description));
         $this->assertFalse(str_ends_with($description, '...'));
 
         foreach ([

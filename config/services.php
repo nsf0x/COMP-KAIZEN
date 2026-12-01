@@ -36,7 +36,15 @@ return [
     ],
 
     'google_analytics' => [
-        'measurement_id' => env('GA_MEASUREMENT_ID'),
+        'measurement_id' => env('GOOGLE_TAG_ID'),
+    ],
+
+    'google_ads' => [
+        'id' => env('GOOGLE_ADS_ID'),
+        'labels' => [
+            'whatsapp' => env('GOOGLE_ADS_LABEL_WHATSAPP'),
+            'form' => env('GOOGLE_ADS_LABEL_FORM'),
+        ],
     ],
 
 ];

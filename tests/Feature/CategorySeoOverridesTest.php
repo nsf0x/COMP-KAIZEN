@@ -28,7 +28,7 @@ class CategorySeoOverridesTest extends TestCase
         $this->assertLandingMetadata(
             $content,
             'Sewa LED Screen Jakarta dan Jabodetabek',
-            'Sewa LED screen Jakarta dan Jabodetabek: pilihan P3.9 dan P2.6 indoor/outdoor, LED cube, processor Novastar. Minta penawaran via WhatsApp.',
+            'Sewa LED screen Jakarta & Jabodetabek untuk event: pilihan P2.6/P3.9 indoor/outdoor, LED cube, dan processor Novastar. Tanyakan via WhatsApp.',
             ['sewa led screen jakarta' => 3],
         );
         $this->assertFaqsMatchVisibleContent($content, [
@@ -48,7 +48,7 @@ class CategorySeoOverridesTest extends TestCase
         $response = $this->renderCategory('genset-power', 'Genset & Power', 'Genset 5000 Watt');
         $content = $response->getContent();
 
-        $response->assertSee('<title>Genset &amp; sewa led screen jakarta | Kaizen Kreasi Indonesia</title>', false)
+        $response->assertSee('<title>Sewa Genset Jabodetabek | Kaizen Kreasi Indonesia</title>', false)
             ->assertSee('<meta name="robots" content="index,follow">', false)
             ->assertSee('Cara Menentukan Kapasitas Genset untuk Event')
             ->assertSee('<h2 id="category-body-heading" class="h4 fw-700 mb-3">Perencanaan Genset dan sewa sound system event jabodetabek</h2>', false)
@@ -61,20 +61,20 @@ class CategorySeoOverridesTest extends TestCase
         $this->assertLandingMetadata(
             $content,
             'Sewa Genset Jakarta dan Jabodetabek',
-            'Sewa genset Jakarta dan Jabodetabek untuk kebutuhan event. Didukung sewa led screen jakarta dan sewa sound system event jabodetabek. Hubungi kami.',
+            'Sewa genset untuk event di Jakarta dan Jabodetabek. Pilihan kapasitas 5.000 watt hingga 150 KVA. Tanyakan ketersediaan via WhatsApp.',
             ['sewa genset jakarta' => 3, 'sewa genset jabodetabek' => 1],
         );
         preg_match('/<title>(.*?)<\/title>/', $content, $titleMatch);
         $this->assertArrayHasKey(1, $titleMatch);
         $title = html_entity_decode($titleMatch[1], ENT_QUOTES | ENT_HTML5, 'UTF-8');
-        $this->assertLessThanOrEqual(65, mb_strlen($title));
-        $this->assertStringContainsString('sewa led screen jakarta', mb_strtolower($title));
+        $this->assertLessThanOrEqual(60, mb_strlen($title));
+        $this->assertStringContainsString('sewa genset jabodetabek', mb_strtolower($title));
         preg_match('/<meta name="description" content="([^"]*)"/', $content, $descriptionMatch);
         $this->assertArrayHasKey(1, $descriptionMatch);
         $description = html_entity_decode($descriptionMatch[1], ENT_QUOTES | ENT_HTML5, 'UTF-8');
-        $this->assertLessThanOrEqual(150, mb_strlen($description));
-        $this->assertStringContainsString('sewa led screen jakarta', mb_strtolower($description));
-        $this->assertStringContainsString('sewa sound system event jabodetabek', mb_strtolower($description));
+        $this->assertLessThanOrEqual(155, mb_strlen($description));
+        $this->assertStringContainsString('sewa genset', mb_strtolower($description));
+        $this->assertStringContainsString('jabodetabek', mb_strtolower($description));
         $bodyCopy = $this->categoryBodyCopy($content);
         $bodyWords = preg_split('/[^\p{L}\p{N}]+/u', $bodyCopy, -1, PREG_SPLIT_NO_EMPTY);
         $this->assertGreaterThanOrEqual(250, count($bodyWords));
@@ -137,7 +137,7 @@ class CategorySeoOverridesTest extends TestCase
         $this->assertArrayHasKey(1, $descriptionMatch);
         $renderedDescription = html_entity_decode($descriptionMatch[1], ENT_QUOTES | ENT_HTML5, 'UTF-8');
         $this->assertSame($description, $renderedDescription);
-        $this->assertLessThanOrEqual(160, mb_strlen($renderedDescription));
+        $this->assertLessThanOrEqual(155, mb_strlen($renderedDescription));
         $this->assertFalse(str_ends_with($renderedDescription, '...'));
 
         preg_match_all('/<title>.*?<\/title>|<meta\s+(?:property="(?:og:title)"|name="twitter:title")[^>]*>/is', $content, $titleMetadata);

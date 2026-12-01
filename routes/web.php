@@ -39,7 +39,8 @@ Route::get('/blog/{blogPost:slug}', [BlogController::class, 'show'])->name('blog
 Route::get('/tentang-kami', [AboutController::class, 'index'])->name('about');
 
 Route::get('/kontak', [ContactController::class, 'index'])->name('contact');
-Route::post('/kontak', [ContactController::class, 'store'])->name('contact.store');
+Route::post('/kontak', [ContactController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');
+Route::get('/terima-kasih', [ContactController::class, 'thankYou'])->name('terima-kasih');
 
 Route::get('/kebijakan-privasi', [StaticPageController::class, 'privacy'])->name('privacy');
 Route::get('/syarat-layanan', [StaticPageController::class, 'terms'])->name('terms');
