@@ -13,6 +13,7 @@ class WhatsappClickTrackingTest extends TestCase
 
     public function test_tracking_hook_can_report_product_context_with_analytics(): void
     {
+        $this->app['env'] = 'production';
         config([
             'services.google_analytics.measurement_id' => 'G-TEST123456',
             'services.google_ads.id' => 'AW-TEST123456',

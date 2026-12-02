@@ -2,6 +2,7 @@
     $measurementId = config('services.google_analytics.measurement_id');
     $adsId = config('services.google_ads.id');
 @endphp
+@production
 @if(filled($measurementId))
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ urlencode($measurementId) }}"></script>
@@ -15,3 +16,4 @@
     @endif
 </script>
 @endif
+@endproduction

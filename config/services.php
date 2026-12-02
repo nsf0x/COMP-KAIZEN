@@ -36,7 +36,7 @@ return [
     ],
 
     'google_analytics' => [
-        'measurement_id' => env('GOOGLE_TAG_ID'),
+        'measurement_id' => env('GA_MEASUREMENT_ID', env('GOOGLE_TAG_ID')),
     ],
 
     'google_ads' => [

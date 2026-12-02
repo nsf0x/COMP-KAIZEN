@@ -50,7 +50,7 @@ class SeoMetadataTest extends TestCase
 
     public function test_google_tag_requires_a_configured_tag_id(): void
     {
-        $this->app['env'] = 'testing';
+        $this->app['env'] = 'production';
         config(['services.google_analytics.measurement_id' => 'G-TEST123456']);
 
         $this->get(route('home'))
@@ -59,6 +59,15 @@ class SeoMetadataTest extends TestCase
             ->assertSee('gtag(\'config\', "G-TEST123456")', false);
 
         config(['services.google_analytics.measurement_id' => null]);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertDontSee('googletagmanager.com/gtag/js', false);
+    }
+
+    public function test_google_tag_is_not_loaded_outside_production(): void
+    {
+        config(['services.google_analytics.measurement_id' => 'G-TEST123456']);
 
         $this->get(route('home'))
             ->assertOk()
